@@ -1,0 +1,140 @@
+<mxfile host="app.diagrams.net" modified="2026-06-05T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="gestion-inscriptions-clean" name="Gestion des Inscriptions">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Diagramme de classes - Gestion des Inscriptions" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="250" y="35" width="670" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="subtitle" value="Vue métier simplifiée pour le rapport PFE" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#6B7280;" vertex="1" parent="1">
+          <mxGeometry x="420" y="75" width="330" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Departement" value="&lt;b&gt;Departement&lt;/b&gt;&lt;hr/&gt;+ code: string&lt;br/&gt;+ nom: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#E8F1FF;strokeColor=#5B7DB1;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="80" y="150" width="190" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Specialite" value="&lt;b&gt;Specialite&lt;/b&gt;&lt;hr/&gt;+ code: string&lt;br/&gt;+ nom: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#E8F1FF;strokeColor=#5B7DB1;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="350" y="150" width="190" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Niveau" value="&lt;b&gt;Niveau&lt;/b&gt;&lt;hr/&gt;+ nom: string&lt;br/&gt;+ rang: int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#E8F1FF;strokeColor=#5B7DB1;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="630" y="150" width="190" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Groupe" value="&lt;b&gt;Groupe&lt;/b&gt;&lt;hr/&gt;+ nom: string&lt;br/&gt;+ capacite: int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#E8F1FF;strokeColor=#5B7DB1;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="900" y="150" width="190" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Etudiant" value="&lt;b&gt;Etudiant&lt;/b&gt;&lt;hr/&gt;+ matricule: string&lt;br/&gt;+ nomComplet: string&lt;br/&gt;+ cin: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#FFF4D6;strokeColor=#D6A84F;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="170" y="445" width="210" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Inscription" value="&lt;b&gt;Inscription&lt;/b&gt;&lt;hr/&gt;+ dateInscription: date&lt;br/&gt;+ statut: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#FFF4D6;strokeColor=#D6A84F;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="480" y="445" width="210" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="AnneeUniversitaire" value="&lt;b&gt;AnneeUniversitaire&lt;/b&gt;&lt;hr/&gt;+ libelle: string&lt;br/&gt;+ dateDebut: date&lt;br/&gt;+ dateFin: date" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#EAF7EA;strokeColor=#6AA46A;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="790" y="430" width="230" height="125" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="L'inscription matérialise l'affectation annuelle d'un étudiant à un groupe." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=18;fillColor=#F9FAFB;strokeColor=#D1D5DB;fontSize=12;fontColor=#4B5563;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="435" y="625" width="300" height="75" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge_departement_specialite" value="contient" style="endArrow=none;startArrow=diamondThin;startFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Departement" target="Specialite">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_dept_spec_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_departement_specialite">
+          <mxGeometry x="-0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="18" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_dept_spec_tgt" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_departement_specialite">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="-26" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_specialite_niveau" value="propose" style="endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Specialite" target="Niveau">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_spec_niv_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_specialite_niveau">
+          <mxGeometry x="-0.8" y="-1" relative="1" as="geometry">
+            <mxPoint x="16" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_spec_niv_tgt" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_specialite_niveau">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="-26" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_niveau_groupe" value="organise" style="endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Niveau" target="Groupe">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_niv_grp_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_niveau_groupe">
+          <mxGeometry x="-0.8" y="-1" relative="1" as="geometry">
+            <mxPoint x="16" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_niv_grp_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_niveau_groupe">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="-26" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_etudiant_inscription" value="effectue" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Etudiant" target="Inscription">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_etu_ins_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etudiant_inscription">
+          <mxGeometry x="-0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="16" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_etu_ins_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etudiant_inscription">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="-24" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_inscription_annee" value="concerne" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Inscription" target="AnneeUniversitaire">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_ins_annee_src" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_inscription_annee">
+          <mxGeometry x="-0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="24" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_ins_annee_tgt" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_inscription_annee">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="-18" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_inscription_groupe" value="affecte a" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Inscription" target="Groupe">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="585" y="350"/>
+              <mxPoint x="995" y="350"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_ins_grp_src" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_inscription_groupe">
+          <mxGeometry x="-0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="24" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_ins_grp_tgt" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_inscription_groupe">
+          <mxGeometry x="0.86" y="-1" relative="1" as="geometry">
+            <mxPoint x="-26" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

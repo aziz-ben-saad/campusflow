@@ -1,0 +1,3 @@
+composer.phar
+.claude/scheduled_tasks.lock
+.recovery/

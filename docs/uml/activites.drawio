@@ -1,0 +1,135 @@
+<mxfile host="app.diagrams.net" modified="2026-06-05T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="activites-clean" name="Activites socio-culturelles">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Diagramme de classes - Activites socio-culturelles" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="235" y="35" width="700" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="subtitle" value="Vue métier simplifiée pour le rapport PFE" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#6B7280;" vertex="1" parent="1">
+          <mxGeometry x="420" y="75" width="330" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="AgentScolarite" value="&lt;b&gt;AgentScolarite&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ nomComplet: string&lt;br/&gt;+ email: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#E8F1FF;strokeColor=#5B7DB1;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="110" y="215" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Actualite" value="&lt;b&gt;Actualite&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ titre: string&lt;br/&gt;+ contenu: text&lt;br/&gt;+ datePublication: date" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#FFF4D6;strokeColor=#D6A84F;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="490" y="140" width="230" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Evenement" value="&lt;b&gt;Evenement&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ titre: string&lt;br/&gt;+ lieu: string&lt;br/&gt;+ dateDebut: datetime&lt;br/&gt;+ capacite: int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#FFF4D6;strokeColor=#D6A84F;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="490" y="390" width="230" height="155" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Enseignant" value="&lt;b&gt;Enseignant&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ nomComplet: string&lt;br/&gt;+ email: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#EAF7EA;strokeColor=#6AA46A;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="850" y="160" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Etudiant" value="&lt;b&gt;Etudiant&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ matricule: string&lt;br/&gt;+ nomComplet: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#EAF7EA;strokeColor=#6AA46A;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="850" y="600" width="220" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ParticipationEvenement" value="&lt;b&gt;ParticipationEvenement&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ dateInscription: datetime&lt;br/&gt;+ statut: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#FCE8E6;strokeColor=#C2645A;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="490" y="615" width="250" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="Les actualités informent les utilisateurs, tandis que les événements sont suivis par les participations des étudiants." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=18;fillColor=#F9FAFB;strokeColor=#D1D5DB;fontSize=12;fontColor=#4B5563;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="105" y="520" width="310" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge_agent_actualite" value="publie" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="AgentScolarite" target="Actualite">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_agent_actualite_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_agent_actualite">
+          <mxGeometry x="-0.8" y="-1" relative="1" as="geometry">
+            <mxPoint x="16" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_agent_actualite_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_agent_actualite">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="-24" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_agent_evenement" value="cree" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="AgentScolarite" target="Evenement">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_agent_evenement_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_agent_evenement">
+          <mxGeometry x="-0.8" y="-1" relative="1" as="geometry">
+            <mxPoint x="16" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_agent_evenement_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_agent_evenement">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="-24" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_evenement_participation" value="contient" style="endArrow=diamondThin;endFill=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Evenement" target="ParticipationEvenement">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_evenement_participation_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_evenement_participation">
+          <mxGeometry x="-0.76" y="-1" relative="1" as="geometry">
+            <mxPoint x="16" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_evenement_participation_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_evenement_participation">
+          <mxGeometry x="0.78" y="-1" relative="1" as="geometry">
+            <mxPoint x="-24" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_etudiant_participation" value="s'inscrit via" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Etudiant" target="ParticipationEvenement">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_etudiant_participation_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etudiant_participation">
+          <mxGeometry x="-0.8" y="-1" relative="1" as="geometry">
+            <mxPoint x="-18" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_etudiant_participation_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etudiant_participation">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry">
+            <mxPoint x="24" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_enseignant_actualite" value="consulte" style="endArrow=open;html=1;rounded=0;dashed=1;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#6B7280;strokeColor=#6B7280;" edge="1" parent="1" source="Enseignant" target="Actualite">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_enseignant_actualite_src" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#6B7280;" vertex="1" connectable="0" parent="edge_enseignant_actualite">
+          <mxGeometry x="-0.76" y="-1" relative="1" as="geometry">
+            <mxPoint x="-24" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_enseignant_actualite_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#6B7280;" vertex="1" connectable="0" parent="edge_enseignant_actualite">
+          <mxGeometry x="0.78" y="-1" relative="1" as="geometry">
+            <mxPoint x="24" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_enseignant_evenement" value="consulte" style="endArrow=open;html=1;rounded=0;dashed=1;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#6B7280;strokeColor=#6B7280;" edge="1" parent="1" source="Enseignant" target="Evenement">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="470"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_enseignant_evenement_src" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#6B7280;" vertex="1" connectable="0" parent="edge_enseignant_evenement">
+          <mxGeometry x="-0.75" y="-1" relative="1" as="geometry">
+            <mxPoint x="-24" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_enseignant_evenement_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#6B7280;" vertex="1" connectable="0" parent="edge_enseignant_evenement">
+          <mxGeometry x="0.8" y="-1" relative="1" as="geometry">
+            <mxPoint x="24" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

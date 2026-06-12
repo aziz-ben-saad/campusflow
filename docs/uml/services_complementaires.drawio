@@ -1,0 +1,189 @@
+<mxfile host="app.diagrams.net" modified="2026-06-05T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="services-complementaires-clean" name="Services complementaires">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Diagramme de classes - Services complementaires" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="260" y="30" width="650" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="subtitle" value="Vue métier simplifiée pour le rapport PFE" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#6B7280;" vertex="1" parent="1">
+          <mxGeometry x="420" y="70" width="330" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Utilisateur" value="&lt;b&gt;Utilisateur&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ nomComplet: string&lt;br/&gt;+ email: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#FFF4D6;strokeColor=#D6A84F;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="470" y="115" width="220" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Enseignant" value="&lt;b&gt;Enseignant&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ specialite: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#EAF7EA;strokeColor=#6AA46A;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="150" y="285" width="205" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Etudiant" value="&lt;b&gt;Etudiant&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ matricule: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#EAF7EA;strokeColor=#6AA46A;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="805" y="285" width="205" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="SupportCours" value="&lt;b&gt;SupportCours&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ titre: string&lt;br/&gt;+ description: string&lt;br/&gt;+ fichier: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#E8F1FF;strokeColor=#5B7DB1;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="70" y="490" width="220" height="135" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Devoir" value="&lt;b&gt;Devoir&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ titre: string&lt;br/&gt;+ type: string&lt;br/&gt;+ dateLimite: date" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#E8F1FF;strokeColor=#5B7DB1;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="355" y="490" width="215" height="135" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Note" value="&lt;b&gt;Note&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ valeur: decimal&lt;br/&gt;+ commentaire: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#FCE8E6;strokeColor=#C2645A;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="640" y="505" width="205" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="DemandeCertificat" value="&lt;b&gt;DemandeCertificat&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ type: string&lt;br/&gt;+ statut: string&lt;br/&gt;+ dateDemande: date" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#FCE8E6;strokeColor=#C2645A;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="905" y="490" width="220" height="135" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Notification" value="&lt;b&gt;Notification&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ titre: string&lt;br/&gt;+ message: string&lt;br/&gt;+ dateLecture: date" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#FFF4D6;strokeColor=#D6A84F;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="80" y="125" width="220" height="135" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="Chatbot" value="&lt;b&gt;Chatbot&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ nom: string&lt;br/&gt;+ description: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#F3E8FF;strokeColor=#9673A6;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="220" y="685" width="205" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ConversationChatbot" value="&lt;b&gt;ConversationChatbot&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ sujet: string&lt;br/&gt;+ dateCreation: datetime" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#F3E8FF;strokeColor=#9673A6;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="510" y="680" width="235" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="MessageChatbot" value="&lt;b&gt;MessageChatbot&lt;/b&gt;&lt;hr/&gt;+ id: int&lt;br/&gt;+ expediteur: string&lt;br/&gt;+ contenu: text&lt;br/&gt;+ dateEnvoi: datetime" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#F3E8FF;strokeColor=#9673A6;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="830" y="675" width="225" height="135" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="Les services complémentaires regroupent les supports pédagogiques, les notes, les certificats, les notifications et l'assistant conversationnel." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=18;fillColor=#F9FAFB;strokeColor=#D1D5DB;fontSize=12;fontColor=#4B5563;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="780" y="125" width="310" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge_enseignant_user" value="" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#374151;" edge="1" parent="1" source="Enseignant" target="Utilisateur">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="253" y="250"/>
+              <mxPoint x="580" y="250"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_etudiant_user" value="" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#374151;" edge="1" parent="1" source="Etudiant" target="Utilisateur">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="908" y="250"/>
+              <mxPoint x="580" y="250"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_user_notification" value="recoit" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Utilisateur" target="Notification">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_user_notif_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_user_notification">
+          <mxGeometry x="-0.8" y="-1" relative="1" as="geometry"><mxPoint x="-16" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_user_notif_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_user_notification">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry"><mxPoint x="24" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_ens_support" value="publie" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Enseignant" target="SupportCours">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_ens_support_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_ens_support">
+          <mxGeometry x="-0.75" y="-1" relative="1" as="geometry"><mxPoint x="14" y="12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_ens_support_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_ens_support">
+          <mxGeometry x="0.78" y="-1" relative="1" as="geometry"><mxPoint x="-24" y="12" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_ens_devoir" value="cree" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Enseignant" target="Devoir">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_ens_devoir_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_ens_devoir">
+          <mxGeometry x="-0.8" y="-1" relative="1" as="geometry"><mxPoint x="16" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_ens_devoir_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_ens_devoir">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry"><mxPoint x="-24" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_devoir_note" value="possede" style="endArrow=diamondThin;endFill=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Devoir" target="Note">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_devoir_note_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_devoir_note">
+          <mxGeometry x="-0.78" y="-1" relative="1" as="geometry"><mxPoint x="16" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_devoir_note_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_devoir_note">
+          <mxGeometry x="0.82" y="-1" relative="1" as="geometry"><mxPoint x="-24" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_etu_note" value="possede" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Etudiant" target="Note">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_etu_note_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etu_note">
+          <mxGeometry x="-0.7" y="-1" relative="1" as="geometry"><mxPoint x="-16" y="12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_etu_note_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etu_note">
+          <mxGeometry x="0.76" y="-1" relative="1" as="geometry"><mxPoint x="24" y="12" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_etu_certificat" value="effectue" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Etudiant" target="DemandeCertificat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_etu_cert_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etu_certificat">
+          <mxGeometry x="-0.75" y="-1" relative="1" as="geometry"><mxPoint x="16" y="12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_etu_cert_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etu_certificat">
+          <mxGeometry x="0.78" y="-1" relative="1" as="geometry"><mxPoint x="-24" y="12" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_etu_chatbot" value="utilise" style="endArrow=open;html=1;rounded=0;dashed=1;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#6B7280;strokeColor=#6B7280;" edge="1" parent="1" source="Etudiant" target="Chatbot">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="908" y="650"/>
+              <mxPoint x="323" y="650"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_etu_conversation" value="possede" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Etudiant" target="ConversationChatbot">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="908" y="645"/>
+              <mxPoint x="628" y="645"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_etu_conv_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etu_conversation">
+          <mxGeometry x="-0.72" y="-1" relative="1" as="geometry"><mxPoint x="-16" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_etu_conv_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_etu_conversation">
+          <mxGeometry x="0.76" y="-1" relative="1" as="geometry"><mxPoint x="24" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_chatbot_conversation" value="participe a" style="endArrow=block;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="Chatbot" target="ConversationChatbot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_bot_conv_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_chatbot_conversation">
+          <mxGeometry x="-0.78" y="-1" relative="1" as="geometry"><mxPoint x="16" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_bot_conv_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_chatbot_conversation">
+          <mxGeometry x="0.8" y="-1" relative="1" as="geometry"><mxPoint x="-24" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_conversation_message" value="contient" style="endArrow=diamondThin;endFill=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=12;fontColor=#374151;strokeColor=#374151;" edge="1" parent="1" source="ConversationChatbot" target="MessageChatbot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_conv_msg_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_conversation_message">
+          <mxGeometry x="-0.78" y="-1" relative="1" as="geometry"><mxPoint x="16" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_conv_msg_tgt" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#111827;" vertex="1" connectable="0" parent="edge_conversation_message">
+          <mxGeometry x="0.8" y="-1" relative="1" as="geometry"><mxPoint x="-24" y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

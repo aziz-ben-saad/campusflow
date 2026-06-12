@@ -1,0 +1,55 @@
+{
+  "app": {
+    "name": "CampusFlow",
+    "tagline": "منصة إدارة جامعية"
+  },
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "create": "إنشاء",
+    "search": "بحث",
+    "loading": "جارٍ التحميل…",
+    "error": "حدث خطأ.",
+    "back": "رجوع",
+    "yes": "نعم",
+    "no": "لا",
+    "actions": "إجراءات"
+  },
+  "nav": {
+    "dashboard": "لوحة القيادة",
+    "students": "الطلاب",
+    "teachers": "الأساتذة",
+    "enrollments": "التسجيلات",
+    "groups": "المجموعات",
+    "sessions": "الحصص",
+    "subjects": "المواد",
+    "departments": "الأقسام",
+    "specialties": "الاختصاصات",
+    "academic_years": "السنوات الجامعية",
+    "levels": "المستويات",
+    "course_materials": "موارد الدروس",
+    "assignments": "الفروض والعلامات",
+    "my_grades": "علاماتي",
+    "agent_dashboard": "فضاء الإدارة",
+    "news": "الأخبار",
+    "events": "الفعاليات",
+    "my_dossier": "ملفي",
+    "my_schedule": "جدول حصصي",
+    "my_absences": "غياباتي",
+    "my_stats": "إحصائياتي",
+    "my_events": "فعالياتي",
+    "my_notifications": "إشعاراتي",
+    "my_profile": "ملفي الشخصي",
+    "logout": "تسجيل الخروج"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "sign_in": "دخول",
+    "forgot_password": "نسيت كلمة المرور ؟",
+    "invalid_credentials": "بيانات الدخول غير صحيحة."
+  }
+}
