@@ -1,0 +1,149 @@
+<mxfile host="app.diagrams.net" modified="2026-06-17T00:00:00.000Z" agent="Mozilla/5.0" etag="corrected" version="24.0.0" type="device">
+  <diagram id="assign_group_classes" name="Figure 4.7 - Assign Group Classes (Corrected)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- InterfaceAffectationGroupe (Boundary) -->
+        <mxCell id="boundary_affectation" value="&lt;&lt;boundary&gt;&gt;&#xa;InterfaceAffectationGroupe" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#90EE90;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="50" width="240" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="boundary_affectation_content" value="- idEtudiant: UUID&#xa;- idGroupe: UUID&#xa;&#xa;+ selectionnerEtudiantEtGroupe()&#xa;+ verifierChamps(): Boolean&#xa;+ afficherMessageErreur(msg)&#xa;+ afficherSucces(msg)&#xa;+ raffraichirListeAffectations()" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="130" width="240" height="130" as="geometry" />
+        </mxCell>
+        
+        <!-- AffectationController (Control) -->
+        <mxCell id="control_affectation" value="&lt;&lt;control&gt;&gt;&#xa;AffectationController" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#90EE90;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="400" y="50" width="240" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="control_affectation_content" value="+ affecterGroupe(idEtudiant, idGroupe)&#xa;+ desaffecterEtudiant(idEtudiant)&#xa;+ changerGroupe(idEtudiant, oldId, newId)&#xa;+ verifierEtudiant(idEtudiant): Boolean&#xa;+ verifierExistenceEtudiant(id): Boolean&#xa;+ verifierCapaciteGroupe(idGroupe): Boolean&#xa;+ verifierDuplicata(idEtudiant, idGroupe)&#xa;+ distribuerAutomatiquement(groupes)&#xa;+ affectationReussie()&#xa;+ affectationEchouee()&#xa;+ retournerErreurAffectation()&#xa;+ retournerAffectationReussie()" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="400" y="130" width="240" height="180" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: Boundary -> Control -->
+        <mxCell id="edge_boundary_control_aff" edge="1" parent="1" source="boundary_affectation" target="control_affectation">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Student (Unified) -->
+        <mxCell id="entity_student_aff" value="&lt;&lt;entity&gt;&gt;&#xa;Student (Unified)" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#90EE90;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="750" y="50" width="240" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="entity_student_aff_content" value="- id: UUID&#xa;- user_id: UUID (FK → User)&#xa;- first_name: String&#xa;- last_name: String&#xa;- email: String (unique)&#xa;- cin: String (unique)&#xa;- phone: String (nullable)&#xa;- birth_date: Date&#xa;- gender: Enum [M, F, Other] (nullable)&#xa;- status: Enum [active, inactive]&#xa;- created_at, updated_at: Timestamp&#xa;&#xa;+ verifierEtudiant(id): Boolean&#xa;+ getClassGroup(): ClassGroup&#xa;+ getEnrollments(): Array&lt;Enrollment&gt;&#xa;+ getEnrolledGroups(): Array&lt;ClassGroup&gt;&#xa;+ getCurrentGroup(): ClassGroup&#xa;+ affecterGroupe(idGroupe)&#xa;+ desaffecterGroupe()&#xa;+ changerGroupe(newGroupId)" style="text;html=1;align=left;verticalAlign=top;fontSize=8;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="750" y="130" width="240" height="240" as="geometry" />
+        </mxCell>
+        
+        <!-- Enrollment (Junction) -->
+        <mxCell id="entity_enrollment_aff" value="&lt;&lt;entity&gt;&gt;&#xa;Enrollment (Junction) *KEY*" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFD700;fontSize=11;fontStyle=bold;strokeColor=#FF0000;strokeWidth=3;" parent="1" vertex="1">
+          <mxGeometry x="1050" y="50" width="240" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="entity_enrollment_aff_content" value="- id: UUID&#xa;- student_id: UUID (FK → Student)&#xa;- class_group_id: UUID (FK → ClassGroup)&#xa;- academic_year_id: UUID (FK → AcademicYear)&#xa;- enrollment_date: Date&#xa;- enrollment_status: Enum [active, completed, dropped]&#xa;- created_at, updated_at: Timestamp&#xa;&#xa;+ affecterEtudiant(student, group, year)&#xa;+ desaffecterEtudiant()&#xa;+ changerGroupe(newGroup)&#xa;+ getStudent(): Student&#xa;+ getClassGroup(): ClassGroup&#xa;+ verifierDuplicata(): Boolean&#xa;+ updateStatus(status)" style="text;html=1;align=left;verticalAlign=top;fontSize=8;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="1050" y="130" width="240" height="180" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: Student 1:* Enrollment -->
+        <mxCell id="edge_student_enrollment_aff" edge="1" parent="1" source="entity_student_aff" target="entity_enrollment_aff">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_student_enrollment_aff_label" value="1:* (via Enrollment)" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_student_enrollment_aff">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+        <!-- ClassGroup (Detailed) -->
+        <mxCell id="entity_classgroup_aff" value="&lt;&lt;entity&gt;&gt;&#xa;ClassGroup (Detailed)" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#87CEEB;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="350" width="280" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="entity_classgroup_aff_content" value="- id: UUID&#xa;- name: String (ex: L1-INFO-A)&#xa;- level_id: UUID (FK → Level)&#xa;- specialty_id: UUID (FK → Specialty)&#xa;- academic_year_id: UUID (FK → AcademicYear)&#xa;- capacity: Integer&#xa;- head_teacher_id: UUID (nullable, FK)&#xa;- current_size: Integer (computed/cached)&#xa;- status: Enum [active, archived]&#xa;- created_at, updated_at: Timestamp&#xa;&#xa;+ verifierCapaciteGroupe(): Boolean&#xa;+ verifierCapaciteDisponible(): Integer&#xa;+ isFullCapacity(): Boolean&#xa;+ hasAvailableSpace(): Boolean&#xa;+ getCurrentSize(): Integer&#xa;+ getEnrolledStudents(): Array&lt;Student&gt;&#xa;+ addStudent(student)&#xa;+ removeStudent(student)&#xa;+ hasStudent(student): Boolean&#xa;+ affecterEtudiant(idEtudiant)&#xa;+ desaffecterEtudiant(idEtudiant)&#xa;+ retournerAffectationReussie()&#xa;+ getLevel(): Level&#xa;+ getSpecialty(): Specialty&#xa;+ getHeadTeacher(): Teacher&#xa;+ getAcademicYear(): AcademicYear" style="text;html=1;align=left;verticalAlign=top;fontSize=8;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="430" width="280" height="310" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: Enrollment *:1 ClassGroup -->
+        <mxCell id="edge_enrollment_classgroup_aff" edge="1" parent="1" source="entity_enrollment_aff" target="entity_classgroup_aff">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_enrollment_classgroup_aff_label" value="*:1 (many to one group)" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_enrollment_classgroup_aff">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+        <!-- Level (Entity) -->
+        <mxCell id="entity_level" value="&lt;&lt;entity&gt;&gt;&#xa;Level" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#87CEEB;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="400" y="350" width="200" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="entity_level_content" value="- id: UUID&#xa;- name: String (L1, L2, L3, M1, M2)&#xa;- description: String (nullable)&#xa;- created_at, updated_at: Timestamp&#xa;&#xa;+ getClassGroups(): Array&lt;ClassGroup&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="400" y="430" width="200" height="130" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: ClassGroup *:1 Level -->
+        <mxCell id="edge_classgroup_level" edge="1" parent="1" source="entity_classgroup_aff" target="entity_level">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_classgroup_level_label" value="*:1" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_classgroup_level">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+        <!-- Specialty (Entity) -->
+        <mxCell id="entity_specialty" value="&lt;&lt;entity&gt;&gt;&#xa;Specialty" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#87CEEB;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="650" y="350" width="220" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="entity_specialty_content" value="- id: UUID&#xa;- name: String (Info, GC, Telecom)&#xa;- department_id: UUID (FK → Department)&#xa;- head_teacher_id: UUID (nullable, FK)&#xa;- description: String (nullable)&#xa;- created_at, updated_at: Timestamp&#xa;&#xa;+ getClassGroups(): Array&lt;ClassGroup&gt;&#xa;+ getStudents(): Array&lt;Student&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="650" y="430" width="220" height="150" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: ClassGroup *:1 Specialty -->
+        <mxCell id="edge_classgroup_specialty" edge="1" parent="1" source="entity_classgroup_aff" target="entity_specialty">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_classgroup_specialty_label" value="*:1" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_classgroup_specialty">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+        <!-- AcademicYear (Entity) -->
+        <mxCell id="entity_academic_year_aff" value="&lt;&lt;entity&gt;&gt;&#xa;AcademicYear" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#87CEEB;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="900" y="350" width="220" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="entity_academic_year_aff_content" value="- id: UUID&#xa;- name: String (2024/2025)&#xa;- start_date: Date&#xa;- end_date: Date&#xa;- is_current: Boolean&#xa;- status: Enum [planning, active, closed]&#xa;- created_at, updated_at: Timestamp&#xa;&#xa;+ getCurrent(): AcademicYear&#xa;+ getClassGroups(): Array&lt;ClassGroup&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="900" y="430" width="220" height="150" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: ClassGroup *:1 AcademicYear -->
+        <mxCell id="edge_classgroup_academicyear" edge="1" parent="1" source="entity_classgroup_aff" target="entity_academic_year_aff">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_classgroup_academicyear_label" value="*:1" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_classgroup_academicyear">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+        <!-- ListeAffectations (Boundary) -->
+        <mxCell id="boundary_liste_aff" value="&lt;&lt;boundary&gt;&gt;&#xa;ListeAffectations" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#90EE90;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1150" y="350" width="240" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="boundary_liste_aff_content" value="- affectations: Array&lt;Enrollment&gt;&#xa;- filtres: Object&#xa;&#xa;+ afficherListeAffectations()&#xa;+ raffraichirListe()&#xa;+ filtrerParGroupe(groupe)&#xa;+ filtrerParNiveaux(niveau)&#xa;+ trierPar(colonne)&#xa;+ paginer(pageNum)&#xa;+ exporterCSV()" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="1150" y="430" width="240" height="140" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
