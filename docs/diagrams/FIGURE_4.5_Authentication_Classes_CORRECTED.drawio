@@ -1,0 +1,115 @@
+<mxfile host="app.diagrams.net" modified="2026-06-17T00:00:00.000Z" agent="Mozilla/5.0" etag="corrected" version="24.0.0" type="device">
+  <diagram id="authentication_classes" name="Figure 4.5 - Authentication Classes (Corrected)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- InterfaceAuthentification (Boundary) -->
+        <mxCell id="boundary_auth" value="&lt;&lt;boundary&gt;&gt;&#xa;InterfaceAuthentification" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#90EE90;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="100" width="200" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="boundary_auth_content" value="- login: String&#xa;- motDePasse: String&#xa;&#xa;+ saisirLogin()&#xa;+ saisirMotDePasse()&#xa;+ validerFormulaire()&#xa;+ afficherErreur(message: String)" style="text;html=1;align=left;verticalAlign=top;fontSize=10;spacing=2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="180" width="200" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- AuthController (Control) -->
+        <mxCell id="control_auth" value="&lt;&lt;control&gt;&gt;&#xa;AuthController" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#90EE90;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="400" y="100" width="220" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="control_auth_content" value="+ verifyIdentifiants(login, mdp)&#xa;+ verifyChamps(login, mdp): Boolean&#xa;+ verifyUser(login): User&#xa;+ verify2FA(user, code): Boolean&#xa;+ generateSanctumToken(user): String&#xa;+ redigerSelonRole(role): Dashboard&#xa;+ logout(user)&#xa;+ resetPassword(email)&#xa;+ verifyResetToken(token): Boolean&#xa;+ updatePassword(user, newPassword)" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="400" y="180" width="220" height="180" as="geometry" />
+        </mxCell>
+        
+        <!-- User (Entity) -->
+        <mxCell id="entity_user" value="&lt;&lt;entity&gt;&gt;&#xa;User" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#90EE90;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="750" y="100" width="220" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="entity_user_content" value="- id: UUID&#xa;- name: String&#xa;- email: String (unique)&#xa;- password: String (encrypted)&#xa;- role: Enum [admin, agent, teacher, student] *NEW*&#xa;- email_verified_at: Timestamp (nullable)&#xa;- two_factor_secret: String (nullable) *NEW*&#xa;- two_factor_enabled: Boolean *NEW*&#xa;- avatar_url: String (nullable)&#xa;- last_login_at: Timestamp (nullable)&#xa;- is_active: Boolean&#xa;- created_at, updated_at: Timestamp&#xa;&#xa;+ verifyIdentifiants(email, password): Boolean&#xa;+ getRole(): String&#xa;+ hasRole(role): Boolean&#xa;+ setup2FA(): String&#xa;+ confirm2FA(code): Boolean&#xa;+ disable2FA()&#xa;+ uploadAvatar(file)&#xa;+ deleteAvatar()" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="750" y="180" width="220" height="280" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: InterfaceAuth -> AuthController -->
+        <mxCell id="edge_boundary_control" edge="1" parent="1" source="boundary_auth" target="control_auth">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_boundary_control_label" value="utilise" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_boundary_control">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+        <!-- Relation: AuthController -> User (1:*) -->
+        <mxCell id="edge_control_user" edge="1" parent="1" source="control_auth" target="entity_user">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_control_user_label" value="1 controller manages * users" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_control_user">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+        <!-- PersonalAccessToken (Sanctum) -->
+        <mxCell id="entity_token" value="&lt;&lt;entity&gt;&gt;&#xa;PersonalAccessToken (Sanctum) *NEW*" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFD700;fontSize=11;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="450" width="250" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="entity_token_content" value="- id: UUID&#xa;- user_id: UUID (FK → User)&#xa;- name: String (tokenable_type)&#xa;- token: String (hashed)&#xa;- abilities: JSON (scopes)&#xa;- last_used_at: Timestamp (nullable)&#xa;- created_at, updated_at: Timestamp&#xa;&#xa;+ generate(): String&#xa;+ validate(token): Boolean&#xa;+ revoke()&#xa;+ markUsed()" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="530" width="250" height="160" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: User -> PersonalAccessToken (1:*) -->
+        <mxCell id="edge_user_token" edge="1" parent="1" source="entity_user" target="entity_token">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_user_token_label" value="1 user has * tokens" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_user_token">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+        <!-- Session (Database) -->
+        <mxCell id="entity_session" value="&lt;&lt;entity&gt;&gt;&#xa;Session (Database) *NEW*" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFD700;fontSize=11;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="400" y="450" width="220" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="entity_session_content" value="- id: String&#xa;- user_id: UUID (nullable, FK)&#xa;- ip_address: String (nullable)&#xa;- user_agent: String (nullable)&#xa;- payload: LongText (encrypted)&#xa;- last_activity: Timestamp&#xa;- created_at, updated_at: Timestamp&#xa;&#xa;+ store(data)&#xa;+ retrieve(id)&#xa;+ destroy(id)&#xa;+ gc(lifetime)" style="text;html=1;align=left;verticalAlign=top;fontSize=9;spacing=1;" parent="1" vertex="1">
+          <mxGeometry x="400" y="530" width="220" height="160" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: User -> Session (1:*) -->
+        <mxCell id="edge_user_session" edge="1" parent="1" source="entity_user" target="entity_session">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_user_session_label" value="1 user has * sessions" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_user_session">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+        <!-- Abstract Dashboard -->
+        <mxCell id="abstract_dashboard" value="&lt;&lt;abstract&gt;&gt;&#xa;Dashboard" style="shape=rect;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#87CEEB;fontSize=12;fontStyle=bold;strokeColor=#000;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="750" y="450" width="220" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="abstract_dashboard_content" value="- user: User&#xa;- role: String&#xa;&#xa;+ afficherTableauBord()&#xa;+ getKPIs(): Array" style="text;html=1;align=left;verticalAlign=top;fontSize=10;spacing=2;" parent="1" vertex="1">
+          <mxGeometry x="750" y="530" width="220" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Relation: AuthController -> Dashboard -->
+        <mxCell id="edge_control_dashboard" edge="1" parent="1" source="control_auth" target="abstract_dashboard">
+          <mxGeometry relative="1" as="edge">
+            <mxPoint as="sourcePoint" />
+          </mxGeometry>
+          <mxCell id="edge_control_dashboard_label" value="redirige selon role" style="text;html=1;align=center;fontSize=9;fontStyle=italic;" vertex="1" parent="edge_control_dashboard">
+            <mxGeometry x="0" y="-10" as="relative" />
+          </mxCell>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
